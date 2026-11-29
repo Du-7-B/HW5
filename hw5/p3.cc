@@ -101,15 +101,11 @@ public:
   }
 
   bool operator<(const Dynarray &arr) const {
-    if (arr.empty())
-      return false;
-    if (empty())
-      return true;
     return std::lexicographical_compare(ptr, ptr + len, arr.ptr, arr.ptr + arr.len);
   }
 
   bool operator==(const Dynarray &arr) const {
-    return len == arr.len && (empty() || std::equal(ptr, ptr + len, arr.ptr));
+    return std::equal(ptr, ptr + len, arr.ptr, arr.ptr + arr.len);
   }
 
   bool operator!=(const Dynarray &arr) const {
